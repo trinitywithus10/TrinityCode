@@ -1,0 +1,136 @@
+<!-- lessons.html (Lessons Page) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrinityCodes - Lessons</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        #logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 10px;
+            background-color: #dc3545; /* Red background for logo placeholder */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            overflow: hidden;
+        }
+        #logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        nav {
+            background-color: #333;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        main {
+            padding: 20px;
+            margin: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .lesson {
+            margin-bottom: 20px;
+        }
+        .code-hint {
+            background-color: #e7f3ff;
+            padding: 10px;
+            border-left: 4px solid #007bff;
+            margin-top: 10px;
+        }
+        button {
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div id="logo">
+            <!-- Replace with actual logo image src -->
+            <div style="text-align: center; color: white;">
+                TrinityCodes<br>
+                <small>Logo Here</small>
+            </div>
+        </div>
+        <h1>TrinityCodes</h1>
+        <p>Learn to Code Interactively with AI-Powered Assistance</p>
+    </header>
+    
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="lessons.html">Lessons</a>
+        <a href="booking.html">Book Session</a>
+        <a href="chat.html">AI Chat</a>
+    </nav>
+    
+    <main>
+        <h2>Interactive Coding Lessons</h2>
+        <div class="lesson">
+            <h3>Lesson 1: Introduction to HTML</h3>
+            <p>HTML is the standard markup language for creating web pages. Start by creating a basic structure.</p>
+            <button onclick="showHint('html')">Get Code Hint</button>
+            <div id="html-hint" class="code-hint" style="display:none;">
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;My Page&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;Hello World!&lt;/h1&gt;&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+        </div>
+        <div class="lesson">
+            <h3>Lesson 2: JavaScript Basics</h3>
+            <p>JavaScript adds interactivity to your web pages. Learn variables and functions.</p>
+            <button onclick="showHint('js')">Get Code Hint</button>
+            <div id="js-hint" class="code-hint" style="display:none;">
+                <pre><code>let message = "Hello, World!";
+function greet() {
+    console.log(message);
+}
+greet();</code></pre>
+            </div>
+        </div>
+        <!-- Add more lessons as needed -->
+        <p><a href="chat.html">Need help? Chat with our AI assistant!</a></p>
+    </main>
+    
+    <script>
+        function showHint(lesson) {
+            const hint = document.getElementById(lesson + '-hint');
+            hint.style.display = hint.style.display === 'none' ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>

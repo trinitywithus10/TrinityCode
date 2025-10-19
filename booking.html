@@ -1,0 +1,106 @@
+<!-- booking.html (Booking Page) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrinityCodes - Book Session</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        #logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 10px;
+            background-color: #dc3545; /* Red background for logo placeholder */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            overflow: hidden;
+        }
+        #logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        nav {
+            background-color: #333;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        main {
+            padding: 20px;
+            margin: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        #booking-btn {
+            display: inline-block;
+            width: 250px;
+            margin: 20px auto;
+            text-align: center;
+            text-decoration: none;
+            padding: 20px;
+            background-color: #28a745;
+            color: white;
+            border-radius: 5px;
+            font-size: 20px;
+        }
+        #booking-btn:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div id="logo">
+            <!-- Replace with actual logo image src -->
+            <div style="text-align: center; color: white;">
+                TrinityCodes<br>
+                <small>Logo Here</small>
+            </div>
+        </div>
+        <h1>TrinityCodes</h1>
+        <p>Learn to Code Interactively with AI-Powered Assistance</p>
+    </header>
+    
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="lessons.html">Lessons</a>
+        <a href="booking.html">Book Session</a>
+        <a href="chat.html">AI Chat</a>
+    </nav>
+    
+    <main>
+        <h2>Book a Live Coding Session</h2>
+        <p>Ready to get personalized help? Book a 30-minute session with our instructors using the Calendly link below. Select a topic during booking!</p>
+        <a id="booking-btn" href="https://calendly.com/trinitywithus10/30min" target="_blank">Book Your Session Now</a>
+        <p style="margin-top: 20px;"><a href="index.html">Back to Home</a></p>
+    </main>
+</body>
+</html>

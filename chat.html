@@ -1,0 +1,215 @@
+<!-- chat.html (Chat Page) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrinityCodes - AI Chat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        #logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 10px;
+            background-color: #dc3545; /* Red background for logo placeholder */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            overflow: hidden;
+        }
+        #logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        nav {
+            background-color: #333;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        main {
+            padding: 20px;
+            margin: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        #chat-container {
+            height: 400px;
+            border: 1px solid #ccc;
+            overflow-y: scroll;
+            padding: 10px;
+            background-color: #f9f9f9;
+            margin-bottom: 10px;
+        }
+        #chat-input {
+            width: 70%;
+            padding: 10px;
+        }
+        #send-btn {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #submit-status {
+            margin-top: 10px;
+            font-style: italic;
+            color: #28a745;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div id="logo">
+            <!-- Replace with actual logo image src -->
+            <div style="text-align: center; color: white;">
+                TrinityCodes<br>
+                <small>Logo Here</small>
+            </div>
+        </div>
+        <h1>TrinityCodes</h1>
+        <p>Learn to Code Interactively with AI-Powered Assistance</p>
+    </header>
+    
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="lessons.html">Lessons</a>
+        <a href="booking.html">Book Session</a>
+        <a href="chat.html">AI Chat</a>
+    </nav>
+    
+    <main>
+        <h2>AI Coding Assistant Chat</h2>
+        <p>Ask questions about coding, request explanations, or use <strong>/generate [topic]</strong> for code snippets (e.g., /generate fizzbuzz). Your messages will be sent to our support team via Formspree for real assistance.</p>
+        <div id="chat-container"></div>
+        <input type="text" id="chat-input" placeholder="Type your message here... (use /generate for code hints)">
+        <button id="send-btn">Send</button>
+        <div id="submit-status"></div>
+    </main>
+    
+    <script>
+        // Chat functionality
+        const chatContainer = document.getElementById('chat-container');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const submitStatus = document.getElementById('submit-status');
+        const FORMSPREE_URL = 'https://formspree.io/f/movkbdok';
+        
+        function addMessage(message, isUser = true) {
+            const div = document.createElement('div');
+            div.style.marginBottom = '10px';
+            div.style.padding = '8px';
+            div.style.backgroundColor = isUser ? '#007bff' : '#e9ecef';
+            div.style.color = isUser ? 'white' : 'black';
+            div.style.borderRadius = '5px';
+            div.style.textAlign = isUser ? 'right' : 'left';
+            div.textContent = message;
+            chatContainer.appendChild(div);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+        
+        async function sendToFormspree(message) {
+            try {
+                const formData = new FormData();
+                formData.append('message', message); // Adjust fields as per your Formspree setup
+                
+                const response = await fetch(FORMSPREE_URL, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    submitStatus.textContent = 'Message sent to support team!';
+                    submitStatus.style.display = 'block';
+                    setTimeout(() => { submitStatus.style.display = 'none'; }, 3000);
+                } else {
+                    submitStatus.textContent = 'Failed to send message. Please try again.';
+                    submitStatus.style.color = '#dc3545';
+                    submitStatus.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error sending message:', error);
+                submitStatus.textContent = 'Error sending message. Please check your connection.';
+                submitStatus.style.color = '#dc3545';
+                submitStatus.style.display = 'block';
+            }
+        }
+        
+        function generateHint(topic) {
+            const hints = {
+                'fizzbuzz': `function fizzBuzz(n) {
+  for (let i = 1; i <= n; i++) {
+    if (i % 3 === 0 && i % 5 === 0) console.log('FizzBuzz');
+    else if (i % 3 === 0) console.log('Fizz');
+    else if (i % 5 === 0) console.log('Buzz');
+    else console.log(i);
+  }
+}`,
+                'hello world': 'console.log("Hello, World!");',
+                'default': 'Try /generate fizzbuzz or /generate hello world for examples. Ask me anything about coding!'
+            };
+            return hints[topic.toLowerCase()] || hints['default'];
+        }
+        
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+        
+        async function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+            
+            addMessage(message, true);
+            chatInput.value = '';
+            
+            // Send to Formspree for real support
+            await sendToFormspree(message);
+            
+            // Simulate AI response locally
+            setTimeout(() => {
+                if (message.startsWith('/generate ')) {
+                    const topic = message.slice(10).trim();
+                    const hint = generateHint(topic);
+                    addMessage(`AI: Here's a code hint for "${topic}":\n\n\`\`\`\n${hint}\n\`\`\``);
+                } else {
+                    addMessage('AI: Great question! For coding help, try starting with /generate [topic]. Or tell me more about what you need. (Your message has been sent to our team for further assistance.)');
+                }
+            }, 1000);
+        }
+        
+        // Initial welcome message
+        addMessage('AI: Hi! I\'m your coding assistant. Use /generate to get code examples. What would you like to learn today?');
+    </script>
+</body>
+</html>
